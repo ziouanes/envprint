@@ -1,38 +1,62 @@
 # Envelope Printer
 
-A modern web application for printing addresses on envelopes with CSV/Excel file import functionality.
+A client-side web application for printing recipient addresses on envelopes, with address import from CSV and Excel files.
 
 ## Features
 
-- **File Import**: Upload CSV or Excel files containing address data
-- **Multiple Formats**: Support for various envelope sizes (Standard #10, A4, Legal, Custom)
-- **Print Preview**: See how your envelopes will look before printing
-- **Modern UI**: Clean, responsive design with intuitive controls
-- **Address Validation**: Automatically validates and formats addresses
-- **Batch Printing**: Print all envelopes at once or one at a time
-- **Customizable**: Adjust font size, font family, and envelope dimensions
+- **File import**: upload a `.csv`, `.xlsx` or `.xls` file containing addresses (Excel files are read with SheetJS).
+- **Automatic column detection**: common header names are mapped to name, address, city, state, ZIP and country fields.
+- **Address validation and formatting**: rows without a name, or without both a street address and a city, are skipped; valid rows are formatted as name, street lines, "City, State, ZIP" and country (the country line is omitted for `USA`).
+- **Envelope sizes**: Standard #10, A4, Legal, or a custom width and height in inches.
+- **Font settings**: font size (12, 14, 16 or 18 pt) and font family (Arial, Times New Roman, Courier New, Georgia).
+- **Live preview**: step through the addresses one by one with previous/next buttons.
+- **Editable return address**: click the return address on the preview to edit it.
+- **Printing**: open a print preview of all envelopes, print all envelopes at once, or print only the current one.
+- Progress indicator while the file is processed, and error messages for unsupported or empty files.
+
+## Tech Stack
+
+- HTML5
+- CSS3 (Grid, Flexbox, custom properties, print styles)
+- Vanilla JavaScript (ES6+)
+- SheetJS (`xlsx` 0.18.5, loaded from a CDN) for Excel files
+- Font Awesome 6 icons (loaded from a CDN)
+
+## Project Structure
+
+| File | Description |
+| --- | --- |
+| `index.html` | Application interface |
+| `styles.css` | Layout, envelope preview and print styles |
+| `script.js` | File parsing, address mapping, preview and printing logic |
+| `sample-addresses.csv` | Example address file for testing |
 
 ## Getting Started
 
-1. Open `index.html` in your web browser
-2. Upload a CSV or Excel file with your addresses
-3. Configure envelope settings (size, font, etc.)
-4. Preview your envelopes
-5. Print!
+No build step or server is required. Open `index.html` in a modern web browser. An internet connection is needed the first time to load the SheetJS library and icons from their CDNs.
 
-## File Format Requirements
+## Usage
 
-Your CSV or Excel file should contain columns with address information. The application automatically detects common column headers:
+1. Upload a CSV or Excel file with your addresses (you can start with `sample-addresses.csv`).
+2. Choose the envelope size, font size and font family.
+3. Edit the return address and review each envelope in the preview.
+4. Click **Print Preview**, **Print All Envelopes** or **Print Current**.
 
-- **Name**: Name, Full Name, Recipient, To
-- **Address**: Address, Address1, Street, Address Line 1
-- **Address2**: Address2, Suite, Apt, Apartment, Address Line 2
-- **City**: City, Town
-- **State**: State, Province, Region
-- **ZIP**: ZIP, ZipCode, Postal, Postal Code, PostCode
-- **Country**: Country
+### File format
 
-### Sample CSV Format
+The first row must contain column headers. The following header names are recognized (case-insensitive):
+
+| Field | Accepted headers |
+| --- | --- |
+| Name | Name, Full Name, Recipient, To |
+| Address | Address, Address1, Street, Address Line 1 |
+| Address 2 | Address2, Suite, Apt, Apartment, Address Line 2 |
+| City | City, Town |
+| State | State, Province, Region |
+| ZIP | ZIP, ZipCode, Postal, Postal Code, PostCode |
+| Country | Country |
+
+Example:
 
 ```csv
 Name,Address,City,State,ZIP
@@ -40,48 +64,16 @@ Name,Address,City,State,ZIP
 "Jane Smith","456 Oak Avenue","Los Angeles","CA","90210"
 ```
 
-## Envelope Sizes
+### Envelope sizes
 
-- **Standard (#10)**: 4.125" × 9.5" (most common business envelope)
-- **A4**: 8.27" × 11.69"
-- **Legal**: 8.5" × 14"
-- **Custom**: Specify your own dimensions
+| Option | Dimensions |
+| --- | --- |
+| Standard (#10) | 4.125" x 9.5" |
+| A4 | 8.27" x 11.69" |
+| Legal | 8.5" x 14" |
+| Custom | Width and height you enter, in inches |
 
-## Browser Compatibility
+### Tips
 
-This application works in all modern web browsers:
-- Chrome 60+
-- Firefox 55+
-- Safari 11+
-- Edge 79+
-
-## Usage Tips
-
-1. **Return Address**: Click on the return address in the preview to edit it
-2. **Navigation**: Use the arrow buttons to preview different addresses
-3. **Print Quality**: For best results, use high-quality printer settings
-4. **Custom Sizes**: Enter dimensions in inches for custom envelope sizes
-5. **Font Selection**: Choose fonts that are installed on your system
-
-## Files Included
-
-- `index.html` - Main application interface
-- `styles.css` - Modern CSS styling and print layouts
-- `script.js` - JavaScript functionality for file processing and printing
-- `sample-addresses.csv` - Example CSV file for testing
-- `.github/copilot-instructions.md` - Project documentation for AI assistance
-
-## Development
-
-This is a client-side web application with no server requirements. Simply open the HTML file in a web browser to use.
-
-### Technologies Used
-
-- HTML5 for structure
-- CSS3 with modern features (Grid, Flexbox, CSS Variables)
-- Vanilla JavaScript (ES6+)
-- SheetJS library for Excel file processing
-
-## License
-
-This project is open source and available under the MIT License.
+- Use your printer's high-quality settings for the best results.
+- Check the paper size and orientation in the browser's print dialog so they match your envelopes.
